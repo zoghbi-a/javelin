@@ -1,7 +1,7 @@
 from __future__ import absolute_import
 from __future__ import print_function
 import sys
-from numpy import NaN, Inf, arange, isscalar, asarray
+from numpy import nan as NaN, inf as Inf, arange, isscalar, asarray
 from scipy.ndimage.filters import maximum_filter
 from scipy.ndimage.morphology import generate_binary_structure, binary_erosion
 

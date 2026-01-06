@@ -1,6 +1,5 @@
 # Copyright (c) Anand Patil, 2007
 
-from __future__ import absolute_import
 from __future__ import print_function
 from six.moves import range
 from six.moves import zip
@@ -13,8 +12,8 @@ __all__ = ['observe', 'plot_envelope', 'predictive_check', 'regularize_array', '
 
 from numpy import *
 from numpy.linalg import solve, cholesky, eigh
-from numpy.linalg.linalg import LinAlgError
-from javelin.gp.linalg_utils import *
+from numpy.linalg import LinAlgError
+from .linalg_utils import *
 from threading import Thread, Lock
 import sys
 from javelin.threadpool import thread_partition_array, map_noreturn

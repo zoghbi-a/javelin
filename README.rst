@@ -51,6 +51,7 @@ JAVELIN requires
 #. `Numpy <http://numpy.org>`_ (>1.4)
 #. `Scipy <http://scipy.org>`_ (>0.1)
 #. `Matplotlib <http://matplotlib.sourceforge.net/>`_ (>1.0)
+#. `pip`
 
 Installation
 ------------
@@ -61,22 +62,22 @@ the package on a regular basis.
 
 You can install JAVELIN by the standard Python package installation procedure::
 
-    $ python setup.py install
+    $ pip install .
 
 or if you want to install the package locally::
 
-    $ python setup.py install --user
+    $ pip install --user .
 
 Sometimes the system cannot find you the correct *Fortran compiler* for JAVELIN,
 and you have to do something like::
 
-    $ python setup.py config_fc --fcompiler=intel install
+    $ FC=intel pip install .
 
-where ``config_fc --fcompiler=intel`` tells Python to use the *intel fortran
+where ``FC=intel`` tells Python (and meson) to use the *intel fortran
 compiler* to compile Fortran source codes. You can also specifies other fortran
 compilers that are available in your system, e.g.,::
 
-    $ python setup.py config_fc --fcompiler=gnu95 install
+    $ FC=gfortran pip install .
 
 uses ``GFortran`` as its Fortran compiler.
 

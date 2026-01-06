@@ -4,7 +4,7 @@ from __future__ import absolute_import
 import numpy as np
 from . import wrapped_distances
 import inspect
-import imp
+import importlib
 import pickle
 from .isotropic_cov_funs import symmetrize, imul
 from copy import copy
@@ -13,7 +13,6 @@ import javelin
 from javelin.threadpool import get_threadpool_size, map_noreturn
 import six
 from six.moves import range
-mod_search_path = [javelin.__path__[0]+'/gp/cov_funs', os.getcwd()] + sys.path
 
 
 __all__ = ['covariance_wrapper', 'covariance_function_bundle']
@@ -52,14 +51,11 @@ def import_nested_module(name):
     Useful for importing nested modules such as javelin.gp.cov_funs.isotropic_cov_funs.
     """
     tree = name.split('.')
-    root = tree[0]
-    submods = tree[1:]
-    mod = imp.load_module(root, *imp.find_module(root, mod_search_path))
-
-    for name in submods:
-        mod = getattr(mod,name)
-
-    return mod
+    if len(tree)==1:
+        full_name = 'javelin.gp.cov_funs.' + name
+        return importlib.import_module(full_name)
+    else:
+        return importlib.import_module(name)
 
 
 class covariance_wrapper(object):

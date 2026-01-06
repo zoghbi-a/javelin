@@ -24,7 +24,7 @@ from .Covariance import Covariance
 
 class BasisCovariance(Covariance):
 
-    """
+    r"""
     C=BasisCovariance(basis, coef_cov, relative_precision, **params)
 
     Realizations generated using such covariances will be of the form:
@@ -348,7 +348,7 @@ class BasisCovariance(Covariance):
 
 
 class SeparableBasisCovariance(BasisCovariance):
-    """
+    r"""
     C=SeparableBasisCovariance(basis, coef_cov, relative_precision, **params)
 
     Realizations generated using such covariances will be of the form:

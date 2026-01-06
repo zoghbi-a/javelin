@@ -146,9 +146,9 @@ class PredictSignal(object):
                 raise RuntimeError("lcmean is neither a Mean obj or a const")
         # generate covariance parameters
         covfunc_dict = get_covfunc_dict(covfunc, **covparams)
-        if rank is "Full" :
+        if rank == "Full" :
             self.C  = FullRankCovariance(**covfunc_dict)
-        elif (rank is "NearlyFull") or rank is ("NearlyFullRankCovariance") :
+        elif (rank == "NearlyFull") or rank == ("NearlyFullRankCovariance") :
             self.C  = NearlyFullRankCovariance(**covfunc_dict)
         # observe zydata
         if zydata is None :
@@ -380,11 +380,11 @@ class PredictRmap(object):
                 covar = spear(jwant,self.jd,iwant,self.id, **self.covparams)
             cplusninvdotcovar = chosolve_from_tri(self.U, covar.T, nugget=None, inplace=False)
             if set_threading :
-                vw[i] = spear_threading(jwant, jwant, iwant, iwant, **self.covparams)
+                vw[i] = spear_threading(jwant, jwant, iwant, iwant, **self.covparams)[0,0]
             else :
-                vw[i] = spear(jwant, jwant, iwant, iwant, **self.covparams)
-            mw[i] = np.dot(covar, self.cplusninvdoty)
-            vw[i] = vw[i] - np.dot(covar, cplusninvdotcovar)
+                vw[i] = spear(jwant, jwant, iwant, iwant, **self.covparams)[0,0]
+            mw[i] = np.dot(covar, self.cplusninvdoty)[0,0]
+            vw[i] = vw[i] - np.dot(covar, cplusninvdotcovar)[0,0]
         return(mw, vw)
 
 class PredictSpear(object):
@@ -1116,11 +1116,11 @@ class PredictDPmap(object):
                 covar = spear(jwant,self.jd,iwant,self.id, set_dpmap=True, **self.covparams)
             cplusninvdotcovar = chosolve_from_tri(self.U, covar.T, nugget=None, inplace=False)
             if set_threading :
-                vw[i] = spear_threading(jwant, jwant, iwant, iwant, set_dpmap=True, **self.covparams)
+                vw[i] = spear_threading(jwant, jwant, iwant, iwant, set_dpmap=True, **self.covparams)[0,0]
             else :
-                vw[i] = spear(jwant, jwant, iwant, iwant, set_dpmap=True, **self.covparams)
-            mw[i] = np.dot(covar, self.cplusninvdoty)
-            vw[i] = vw[i] - np.dot(covar, cplusninvdotcovar)
+                vw[i] = spear(jwant, jwant, iwant, iwant, set_dpmap=True, **self.covparams)[0,0]
+            mw[i] = np.dot(covar, self.cplusninvdoty)[0,0]
+            vw[i] = vw[i] - np.dot(covar, cplusninvdotcovar)[0,0]
         return(mw, vw)
 
 def smooth(x,window_len=11,window='flat'):

@@ -16,7 +16,7 @@ from . import autocorr
 from .sampler import Sampler
 
 def default_beta_ladder(ndim, ntemps=None, Tmax=None):
-    """Returns a ladder of :math:`\beta \equiv 1/T` with temperatures
+    r"""Returns a ladder of :math:`\beta \equiv 1/T` with temperatures
     geometrically spaced with spacing chosen so that a Gaussian
     posterior would have a 0.25 temperature swap acceptance rate.
 
@@ -417,7 +417,7 @@ class PTSampler(Sampler):
         return p, lnprob, logl
 
     def thermodynamic_integration_log_evidence(self, logls=None, fburnin=0.1):
-        """
+        r"""
         Thermodynamic integration estimate of the evidence.
 
         :param logls: (optional) The log-likelihoods to use for
